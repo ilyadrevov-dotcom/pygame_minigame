@@ -1,4 +1,5 @@
 import pygame
+
 from gun import Gun
 from settings import *
 
@@ -10,7 +11,8 @@ class Game:
         self.window = pygame.display.set_mode((WIDTH, HEIGHT))
         self.clock = pygame.time.Clock()
         self.play = True
-        self.gun=Gun(self.window)
+        self.cannon = Gun(self.window)
+        self.bullets=[]
 
     def run(self):
         while self.play:
@@ -18,16 +20,13 @@ class Game:
                 if event.type == pygame.QUIT:
                     self.play = False
 
-            mouse_x , mouse_y=pygame.mouse.get_pos()
-            self.gun.update(mouse_x)
+            mouse_x, mouse_y = pygame.mouse.get_pos()
+            self.cannon.update(mouse_x)
 
-            self.window.fill((0,0,0))
-            self.gun.draw()
-
-
+            self.window.fill(BLACK)
+            self.cannon.draw()
 
             pygame.display.update()
-
             self.clock.tick(FPS)
 
         pygame.quit()
